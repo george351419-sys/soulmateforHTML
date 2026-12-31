@@ -29,6 +29,19 @@ npm run preview:pages
 npx tsc --noEmit
 ```
 
+## 安装到桌面（PWA）
+
+站点可添加到手机或电脑桌面，以独立窗口打开，断网时仍能显示页面外壳。
+
+- `public/manifest.webmanifest`：应用名称、主题色、`standalone` 显示模式与图标清单。
+- `public/sw.js`：Service Worker。只预缓存页面外壳与图标，带哈希的静态资源按需缓存，接口请求与跨域图片一律直连网络；不缓存任何出生资料。
+- `public/icons/`：`icon-192.png`、`icon-512.png`、`icon-512-maskable.png`（Android 自适应图标）、`apple-touch-icon-180.png`（iOS 桌面图标）。
+- `pages/pwa.ts`：注册 Service Worker、检测新版本后自动切换并刷新、在支持的环境里给出“安装到桌面”入口。
+
+Chromium 系浏览器可以用地址栏或页面浮层里的“安装”直接安装；iOS Safari 需要手动点「分享」→「添加到主屏幕」。
+
+改图标或 manifest 后，请同步提升 `public/sw.js` 里的 `VERSION`，否则已安装的用户可能仍然命中旧缓存。
+
 ## 发布 GitHub Pages
 
 `main` 保存源码，`gh-pages` 保存构建结果。仓库 Settings → Pages 选择 Deploy from a branch，分支 `gh-pages`，目录 `/ (root)`。GitHub 会自动发布该分支的更新。
